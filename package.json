@@ -1,0 +1,15 @@
+{
+  "name": "@malibu-ai/omp-malibu",
+  "version": "1.0.0",
+  "description": "Malibu provider preset and models.yml sync helper for oh-my-pi (omp)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "sync": "node scripts/sync-models.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
