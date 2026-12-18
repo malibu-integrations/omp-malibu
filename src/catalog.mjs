@@ -130,6 +130,23 @@ function lookupRate(rateRows, modelId, entry) {
   return null;
 }
 
+// Routed models are priced in the merged rate-card view (signed rows plus
+// routed rows). Read it first and fall back to the plain signed card; resolve
+// to {} when neither answers with rows.
+export async function fetchRateCard(fetchImpl = fetch, init = undefined) {
+  for (const path of ["/rate-card?include_routed=1", "/rate-card"]) {
+    try {
+      const res = await fetchImpl(`${MALIBU_BASE_URL}${path}`, init);
+      if (!res.ok) continue;
+      const json = await res.json();
+      if (json && json.rows && typeof json.rows === "object") return json;
+    } catch {
+      // try the next source
+    }
+  }
+  return {};
+}
+
 export function buildModelsFromLive(modelsPayload, rateCardPayload = {}) {
   const rows = Array.isArray(modelsPayload?.data) ? modelsPayload.data : [];
   const rateRows = rateCardPayload?.rows ?? {};
